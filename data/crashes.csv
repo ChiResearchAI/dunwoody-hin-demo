@@ -1,0 +1,13 @@
+year,st_case,fars_city,lat,lon,fatals,persons_not_in_vehicle,hour,trafficway,trafficway2,first_harmful_event,light,junction,functional_system,road_assignment,distance_note
+2019,130983,DUNWOODY,33.92020,-84.31159,1,0,23,I-285,,Motor Vehicle In-Transport,Dark - Lighted,Non-Junction,Interstate,I-285 (GDOT),5 ft from I-285
+2020,130445,DUNWOODY,33.91531,-84.34705,1,1,14,I-285 W,,Pedestrian,Daylight,Non-Junction,Interstate,I-285 (GDOT),37 ft from I-285
+2020,131373,NOT APPLICABLE,33.92719,-84.27423,1,0,22,SR-141 ACCESS ROAD SOUTH,,Motor Vehicle In-Transport,Dark - Not Lighted,Non-Junction,Local,SR-141 access road (not HIN),9 ft from unnamed TIGER segment
+2021,130790,DUNWOODY,33.94227,-84.31596,1,1,17,CS-177431 VERMACK RD,PARLIAMENT DR,Pedestrian,Daylight,Intersection-Related,Minor Arterial,Vermack Rd at Parliament Dr (not HIN),2 ft from Vermack Rd
+2022,130066,DUNWOODY,33.92018,-84.29703,1,0,5,I-285,,Rollover/Overturn,Dark - Not Lighted,Through Roadway,Interstate,I-285 (GDOT),3 ft from I-285
+2022,130799,DUNWOODY,33.92031,-84.32897,1,1,23,I-285,,Motor Vehicle In-Transport,Dark - Not Lighted,Non-Junction,Interstate,I-285 (GDOT),9 ft from I-285
+2022,130986,DUNWOODY,33.94554,-84.33391,1,0,12,CS-515631,,Motor Vehicle In-Transport,Daylight,Non-Junction,Minor Arterial,HIN: Chamblee Dunwoody Rd (Manget Way to Roberts Dr),5 ft from Chamblee Dunwoody Rd; ~200 ft S of Mount Vernon Rd
+2022,131555,DUNWOODY,33.91971,-84.29578,1,0,2,I-285,,Motor Vehicle In-Transport,Dark - Not Lighted,Non-Junction,Interstate,I-285 (GDOT),11 ft from I-285
+2023,131385,DUNWOODY,33.92051,-84.31661,1,0,1,I-285,,Guardrail End,Dark - Lighted,Non-Junction,Interstate,I-285 (GDOT),38 ft from I-285
+2024,130689,DUNWOODY,33.92045,-84.31957,1,1,4,I-285,,Pedestrian,Dark - Not Lighted,Through Roadway,Interstate,I-285 (GDOT),20 ft from I-285
+2024,130867,DUNWOODY,33.91654,-84.34435,1,0,3,SR-040700,,Motor Vehicle In-Transport,Dark - Lighted,Entrance/Exit Ramp,Interstate,I-285 ramp (GDOT),99 ft from I-285
+2024,131115,DUNWOODY,33.92018,-84.31158,1,0,2,I-285,,Motor Vehicle In-Transport,Dark - Not Lighted,Non-Junction,Interstate,I-285 (GDOT),13 ft from I-285

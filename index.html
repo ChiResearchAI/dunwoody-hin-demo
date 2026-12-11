@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dunwoody High Injury Network: public safety map (demonstration by ChiResearch Technologies)</title>
+<meta name="claude:search" content="Interactive web map of a city High Injury Network with fatal crash points, a public comment form that drops pins on the map, and a staff ranking view. Demonstration of a road safety public engagement map, in English and Spanish.">
+<meta name="description" content="A working demonstration of the interactive public HIN map described in City of Dunwoody RFP 26-08, Task 1.3, built by ChiResearch Technologies, LLC on public data. Not an official City of Dunwoody site.">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="demo-banner" role="note">
+  <b data-i18n="demoTag">DEMONSTRATION</b>
+  <span data-i18n="demoText">Built by ChiResearch Technologies, LLC for City of Dunwoody RFP 26-08. This is not an official City of Dunwoody site. Comments you add stay in this browser and are not sent anywhere.</span>
+  <a href="#" data-tab-link="about" data-i18n="demoMore">About this demo</a>
+</div>
+<header>
+  <div>
+    <h1 data-i18n="title">Dunwoody High Injury Network: tell us where you feel unsafe</h1>
+    <p data-i18n="lede">The nine corridors in orange are the High Injury Network from the City's 2023 Road Safety Action Plan. Click a corridor to see what the record shows, or open "Share a concern" and click the map to mark a spot.</p>
+  </div>
+  <div class="lang" role="group" aria-label="Language / Idioma">
+    <button type="button" data-lang="en" aria-pressed="true">English</button>
+    <button type="button" data-lang="es" aria-pressed="false">Español</button>
+  </div>
+</header>
+<div class="layout">
+  <div id="map" role="application" aria-label="Map of Dunwoody High Injury Network corridors, fatal crashes and public comments"></div>
+  <aside>
+    <div class="tabs" role="tablist">
+      <button role="tab" id="t-net" aria-selected="true" aria-controls="p-net" data-i18n="tabNet">Network</button>
+      <button role="tab" id="t-share" aria-selected="false" aria-controls="p-share" data-i18n="tabShare">Share a concern</button>
+      <button role="tab" id="t-crash" aria-selected="false" aria-controls="p-crash" data-i18n="tabCrash">Crash record</button>
+      <button role="tab" id="t-staff" aria-selected="false" aria-controls="p-staff" data-i18n="tabStaff">Staff view</button>
+      <button role="tab" id="t-about" aria-selected="false" aria-controls="p-about" data-i18n="tabAbout">About</button>
+    </div>
+
+    <section class="pane" id="p-net" role="tabpanel" aria-labelledby="t-net">
+      <h2 data-i18n="netH">The High Injury Network</h2>
+      <div class="tiles" id="tiles"></div>
+      <p class="muted" data-i18n="netNote">Fatal crashes inside city limits, 2019–2024, from the federal Fatality Analysis Reporting System (FARS). Serious-injury crashes are not in FARS; the full study uses Georgia crash records for those.</p>
+      <h2 data-i18n="corH">Corridors (RFP 26-08, Exhibit A)</h2>
+      <div id="corList"></div>
+    </section>
+
+    <section class="pane" id="p-share" role="tabpanel" aria-labelledby="t-share" hidden>
+      <h2 data-i18n="shareH">Share a safety concern</h2>
+      <p data-i18n="shareStep1">1. Click the map where the problem is. You can drag the pin to adjust it.</p>
+      <div id="whereBox" class="where" hidden></div>
+      <form id="cmtForm" novalidate>
+        <label for="fCat" data-i18n="fCat">2. What is the concern?</label>
+        <select id="fCat" required></select>
+        <label data-i18n="fMode">3. How do you travel here? (choose any)</label>
+        <div class="chips" id="fModes"></div>
+        <label for="fWhen" data-i18n="fWhen">4. When is it worst?</label>
+        <select id="fWhen"></select>
+        <label for="fText" data-i18n="fText">5. Tell us more (optional)</label>
+        <textarea id="fText" maxlength="600"></textarea>
+        <div class="row">
+          <button class="btn" id="fSubmit" type="submit" disabled data-i18n="fSubmit">Add my comment</button>
+          <button class="btn sec" id="fCancel" type="button" data-i18n="fCancel">Clear</button>
+        </div>
+        <p class="note" data-i18n="fPrivacy">Demonstration only: your comment is saved in this browser's storage, not on a server, and nobody else can see it. In the delivered map, comments go to a City-owned database and are moderated before they appear.</p>
+      </form>
+      <h2><span data-i18n="cmtListH">Comments in this browser</span> (<span id="cmtCount">0</span>)</h2>
+      <div id="cmtList"></div>
+    </section>
+
+    <section class="pane" id="p-crash" role="tabpanel" aria-labelledby="t-crash" hidden>
+      <h2 data-i18n="crashH">Every fatal crash in Dunwoody, 2019–2024</h2>
+      <div class="filters" id="crashFilters">
+        <label><input type="checkbox" id="fxGdot" checked> <span data-i18n="fxGdot">I-285 and ramps (GDOT)</span></label>
+        <label><input type="checkbox" id="fxCity" checked> <span data-i18n="fxCity">City streets</span></label>
+        <label><input type="checkbox" id="fxVru"> <span data-i18n="fxVru">Only a person outside a vehicle</span></label>
+        <label><input type="checkbox" id="fxDark"> <span data-i18n="fxDark">Only in darkness</span></label>
+      </div>
+      <table id="crashTbl"><thead><tr><th data-i18n="cYear">Year</th><th data-i18n="cWhere">Location</th><th data-i18n="cEvent">First harmful event</th><th data-i18n="cLight">Light</th><th class="num">ST_CASE</th></tr></thead><tbody></tbody></table>
+      <p class="muted" data-i18n="crashNote">Source: NHTSA FARS, Georgia, case years 2019–2024 (2024 is NHTSA's first release of that year and may be revised). Locations are as reported in FARS. ■ marks a crash involving a person outside a vehicle. Click a row to find it on the map.</p>
+    </section>
+
+    <section class="pane" id="p-staff" role="tabpanel" aria-labelledby="t-staff" hidden>
+      <h2 data-i18n="staffH">Staff view: which corridors to audit first (Task 1.5)</h2>
+      <p data-i18n="staffLede">The scope asks us to pick priority corridors for road safety audits "based on the findings from the data analysis and community input." This view shows how both feed one ranking, and lets staff see how the order moves as the weights change.</p>
+      <div class="note" data-i18n="staffWarn">Illustration of the method, not a finding. Here the crash input is fatal crashes only (one sits on the HIN), and the community input is whatever comments exist in this browser. In the study the crash input is Georgia killed-and-serious-injury (KABCO K+A) records, and the comments come from the live public map.</div>
+      <div class="weights">
+        <label><span data-i18n="wCrash">Fatal crashes on the corridor, per mile</span><input type="range" id="wCrash" min="0" max="10" value="5"><output id="oCrash">5</output></label>
+        <label><span data-i18n="wCmt">Public comments per mile</span><input type="range" id="wCmt" min="0" max="10" value="3"><output id="oCmt">3</output></label>
+        <label><span data-i18n="wVru">Comments from people walking, biking or using a mobility device, per mile</span><input type="range" id="wVru" min="0" max="10" value="2"><output id="oVru">2</output></label>
+      </div>
+      <table id="rankTbl"><thead><tr><th>#</th><th data-i18n="rCor">Corridor</th><th class="num" data-i18n="rCrash">Fatal</th><th class="num" data-i18n="rCmt">Comments</th><th data-i18n="rScore">Score</th></tr></thead><tbody></tbody></table>
+      <div class="row">
+        <button class="btn sec" type="button" id="seedBtn" data-i18n="seed">Add 10 invented test comments</button>
+        <button class="btn sec" type="button" id="clearBtn" data-i18n="clearAll">Remove all comments</button>
+      </div>
+      <h2 data-i18n="exportH">Export (the City owns the data)</h2>
+      <p class="muted" data-i18n="exportNote">Addendum 1 confirms the City owns project data. Every comment exports with its coordinates, nearest HIN corridor and distance, ready for the City's GIS.</p>
+      <div class="row">
+        <button class="btn sec" type="button" id="csvBtn">CSV</button>
+        <button class="btn sec" type="button" id="geoBtn">GeoJSON</button>
+      </div>
+    </section>
+
+    <section class="pane" id="p-about" role="tabpanel" aria-labelledby="t-about" hidden>
+      <h2 data-i18n="aboutH">About this demonstration</h2>
+      <p data-i18n="about1">City of Dunwoody RFP 26-08, Task 1.3, asks for "an interactive, web-hosted map for the public to identify and comment on safety concerns on the High Injury Network." ChiResearch Technologies, LLC built this working version on public data before the proposal deadline so the City can try the approach rather than read about it. It is not a City of Dunwoody product and has not been reviewed or endorsed by the City.</p>
+      <h2 data-i18n="aboutDataH">Data and its limits</h2>
+      <ul class="srcs" id="srcList">
+        <li><b>High Injury Network.</b> Nine corridors as listed in RFP 26-08, Exhibit A (from the City's 2023 Road Safety Action Plan), digitized by ChiResearch on U.S. Census TIGER/Line streets between their named limits. Digitized lengths total 10.4 mi against 10.1 mi listed; each corridor is within 0.2 mi of the City's figure. The City's own GIS layers replace this geometry under contract.</li>
+        <li><b>Fatal crashes.</b> NHTSA Fatality Analysis Reporting System (FARS), Georgia, case years 2019–2024, Accident file, read from NHTSA's Crash API on 10 December 2026; kept if the reported coordinates fall inside the city limits. 12 crashes, 12 deaths. 2024 is NHTSA's first release of that year and may be revised.</li>
+        <li><b>City limits.</b> U.S. Census Bureau TIGERweb, Incorporated Places, "Dunwoody city" (GEOID 1324768).</li>
+        <li><b>Base map.</b> © OpenStreetMap contributors, © CARTO.</li>
+        <li><b>What this cannot show.</b> FARS has fatal crashes only, so it cannot rank a 10-mile network: six years place one death on the HIN. Nothing here uses traffic volumes, so nothing is a crash rate. Corridor-to-crash distances use the digitized lines.</li>
+      </ul>
+      <h2 data-i18n="aboutBuildH">What the delivered map adds</h2>
+      <ul id="addList">
+        <li>Georgia killed-and-serious-injury crash records, with location quality checks.</li>
+        <li>A City-owned comment database with moderation, spam control and a public comment layer.</li>
+        <li>Speed, volume and harsh-braking layers from Task 1.1 data, and the audit status of each corridor as Tasks 2 and 3 proceed.</li>
+        <li>Accessibility to WCAG 2.1 AA, English and Spanish at launch, and hosting through the final report (Addendum 1, Q2 and Q3).</li>
+      </ul>
+      <p class="muted">ChiResearch Technologies, LLC · <span data-i18n="aboutBuilt">Demonstration built December 2026. Source code and data:</span> <a href="https://github.com/ChiResearchAI/dunwoody-hin-demo">github.com/ChiResearchAI/dunwoody-hin-demo</a></p>
+    </section>
+  </aside>
+</div>
+<script src="vendor/leaflet/leaflet.js"></script>
+<script src="hin-data.js"></script>
+<script src="i18n.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
