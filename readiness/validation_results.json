@@ -1,0 +1,167 @@
+{
+ "run_at": "2026-12-11 22:26 UTC",
+ "sections": [
+  {
+   "name": "Network and crash data",
+   "checks": [
+    {
+     "label": "Exhibit A corridors present, in RFP order",
+     "pass": true,
+     "detail": "9 of 9 corridors"
+    },
+    {
+     "label": "Mapped corridor lengths agree with Exhibit A",
+     "pass": true,
+     "detail": "Exhibit A total 10.1 mi, mapped 10.42 mi; largest gap 0.19 mi (Perimeter Center West); tolerance 0.2 mi, the figure stated in the crash exhibit; Exhibit A rounds to 0.1 mi and the City's GIS supersedes TIGER in Task 1.1"
+    },
+    {
+     "label": "Exhibit A intersections placed on their listed corridors",
+     "pass": true,
+     "detail": "3 of 3. Known item: the Perimeter Center West line ends 89 m short of Ashford Dunwoody Rd because its western limit is not resolvable in TIGER; the City's GIS resolves it in Task 1.1"
+    },
+    {
+     "label": "Crash layer matches the FARS extract row for row",
+     "pass": true,
+     "detail": "12 crashes, 12 deaths, ST_CASE and death count identical in all rows"
+    },
+    {
+     "label": "Crash points fall inside the city boundary",
+     "pass": true,
+     "detail": "11 of 12 inside the simplified 119-vertex display boundary; 1 lies 10 m outside it, within the 25 m simplification tolerance (counted inside the full TIGERweb polygon used for the exhibit)"
+    },
+    {
+     "label": "Counts printed in the proposal recompute from the data",
+     "pass": true,
+     "detail": "person outside a vehicle 4, darkness 9, I-285 or ramps 9, on the HIN 1"
+    },
+    {
+     "label": "Crashes by year recompute",
+     "pass": true,
+     "detail": "2019: 1, 2020: 2, 2021: 1, 2022: 4, 2023: 1, 2024: 3"
+    },
+    {
+     "label": "95% intervals printed in the proposal recompute",
+     "pass": true,
+     "detail": "4 of 12: 14-61%; 9 of 12: 47-91% (Wilson)"
+    }
+   ]
+  },
+  {
+   "name": "Benefit-cost calculator",
+   "checks": [
+    {
+     "label": "USDOT 2026 values per person loaded",
+     "pass": true,
+     "detail": "K $13,700,000, A $1,302,300, B $256,300, C $122,400, O $5,500"
+    },
+    {
+     "label": "Calculator matches an independent Python recomputation",
+     "pass": true,
+     "detail": "250 randomized cases (seed 20261211) across 15 countermeasures, discount rates 0-10%, lives 5-30 yr; 0 mismatches; largest difference in displayed present-value benefits $0 (display rounds to the dollar)"
+    },
+    {
+     "label": "Library holds FHWA's current list with source links",
+     "pass": true,
+     "detail": "23 items; 23 of 23 link to FHWA Proven Safety Countermeasures pages"
+    }
+   ]
+  },
+  {
+   "name": "Public comment map",
+   "checks": [
+    {
+     "label": "Test comments are stored and counted",
+     "pass": true,
+     "detail": "10 of 10 seeded comments"
+    },
+    {
+     "label": "Staff ranking covers every HIN corridor",
+     "pass": true,
+     "detail": "9 of 9 corridors ranked"
+    },
+    {
+     "label": "Ranking responds to the staff weights",
+     "pass": true,
+     "detail": "top-ranked corridor changes when weights move from crashes to comments"
+    },
+    {
+     "label": "CSV and GeoJSON exports agree",
+     "pass": true,
+     "detail": "CSV 10 rows, GeoJSON 10 features"
+    },
+    {
+     "label": "Exported points fall inside the city",
+     "pass": true,
+     "detail": "10 of 10"
+    },
+    {
+     "label": "Comments persist across a reload, and clear on request",
+     "pass": true,
+     "detail": "after reload 10; after clear 0"
+    },
+    {
+     "label": "Every interface label has a Spanish string",
+     "pass": true,
+     "detail": "52 of 52 labels; page language switches to es"
+    }
+   ]
+  },
+  {
+   "name": "Accessibility (axe-core 4, WCAG 2.1 A and AA rules)",
+   "checks": [
+    {
+     "label": "index.html",
+     "pass": true,
+     "detail": "no violations"
+    },
+    {
+     "label": "readiness/index.html",
+     "pass": true,
+     "detail": "no violations"
+    },
+    {
+     "label": "readiness/profiles.html",
+     "pass": true,
+     "detail": "no violations"
+    },
+    {
+     "label": "readiness/countermeasures.html",
+     "pass": true,
+     "detail": "no violations"
+    },
+    {
+     "label": "readiness/rsa-toolkit.html",
+     "pass": true,
+     "detail": "no violations"
+    },
+    {
+     "label": "readiness/deliverables.html",
+     "pass": true,
+     "detail": "no violations"
+    }
+   ]
+  },
+  {
+   "name": "Script errors",
+   "checks": [
+    {
+     "label": "No JavaScript errors on any page during the run",
+     "pass": true,
+     "detail": "0 errors"
+    }
+   ]
+  }
+ ],
+ "timings": {
+  "map data rebuild (9 corridors, 3 intersections, 12 crashes)": 0.02,
+  "readiness rebuild (profiles, countermeasure data, GIS package)": 0.03,
+  "full validation run in a browser (this report)": 10.3
+ },
+ "env": [
+  "4",
+  "Python 3.13.18",
+  "Google Chrome for Testing 158.0.8127.88 "
+ ],
+ "passed": 25,
+ "total": 25
+}
