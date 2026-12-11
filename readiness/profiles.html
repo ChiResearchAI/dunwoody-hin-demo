@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HIN corridor profiles: Dunwoody RFP 26-08 readiness demonstration</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="readiness.css"></head>
+<body>
+<main>
+<p class="muted"><span class="st desk">Desktop assessment</span> Public data only, read <span id="read"></span>. No field visit, no City data yet.</p>
+<h1>High Injury Network corridor profiles</h1>
+<p class="lede">One profile for each of the nine HIN corridors listed in RFP 26-08 (Exhibit A). Each profile pairs the public fatal crash record with the City's own published capital projects, then lists the questions a road safety audit team would take to the field. These are the starting point for Task 1.5 and Task 2, not findings.</p>
+<div class="note">What these profiles do not contain yet: GDOT GEARS crash reports for all injury severities, City traffic volumes and speeds, turning-movement counts, signal timing, or field observation. Those arrive in Task 1.1 and Task 2.1. Crash counts below are fatal crashes only (NHTSA FARS, 2019 to 2024), so they understate risk on every corridor.</div>
+<div class="row noprint"><button class="btn" onclick="print()">Print or save as PDF</button><a class="btn sec" href="dunwoody_hin_gis_package.zip" download>Download the GIS package (GeoJSON + CSV)</a></div>
+<h2>Summary</h2>
+<table id="sum"><thead><tr><th>Corridor</th><th>Limits</th><th class="num">Miles (RFP)</th><th class="num">FARS fatal crashes assigned</th><th class="num">FARS fatal crashes within 0.5 mi</th><th>Active City project</th></tr></thead><tbody></tbody></table>
+<p class="muted">"Assigned" means the crash location falls on the corridor itself. "Within 0.5 mi" counts every fatal crash within half a mile of the corridor centerline, including crashes on I-285 and its ramps, which GDOT owns. Distances are measured from FARS coordinates to the digitized corridor line.</p>
+<div id="profiles"></div>
+<h2>Sources</h2>
+<ul class="tight muted">
+<li>Corridor list and lengths: City of Dunwoody RFP 26-08, Exhibit A (from the 2023 Road Safety Action Plan).</li>
+<li>Fatal crashes: NHTSA Fatality Analysis Reporting System (FARS), 2019 to 2024 files, filtered to the City boundary.</li>
+<li>Capital projects: City of Dunwoody project pages, linked in each profile, as read on the date above.</li>
+</ul>
+</main>
+<script src="nav.js"></script>
+<script src="data.js"></script>
+<script>
+(function(){
+  var R=window.READY; document.getElementById("read").textContent=R.read;
+  var tb=document.querySelector("#sum tbody"), out=document.getElementById("profiles");
+  R.profiles.forEach(function(p,i){
+    var near=p.fars_near.length;
+    tb.insertAdjacentHTML("beforeend","<tr><td><a href='#"+p.id+"'>"+esc(p.road)+"</a></td><td>"+esc(p.from_)+" to "+esc(p.to)+"</td><td class='num'>"+p.rfp_mi+"</td><td class='num'>"+p.fars_assigned+"</td><td class='num'>"+near+"</td><td>"+(p.projects.length?esc(p.projects[0].name.split(" (")[0].split(",")[0]):"None published")+"</td></tr>");
+    var fn=near?("<table><thead><tr><th>Year</th><th class='num'>Distance from corridor</th><th>Where the crash was</th><th>Light</th><th>Person outside a vehicle</th></tr></thead><tbody>"+
+      p.fars_near.map(function(c){return "<tr><td>"+c.year+"</td><td class='num'>"+c.ft.toLocaleString()+" ft</td><td>"+esc(c.assigned)+"</td><td>"+esc(c.light)+"</td><td>"+(c.vru?"Yes":"No")+"</td></tr>";}).join("")+"</tbody></table>"):"<p>No FARS fatal crash within half a mile in 2019 to 2024. Injury crash data (GDOT GEARS) is needed to rank this corridor.</p>";
+    var pr=p.projects.length?("<ul class='tight'>"+p.projects.map(function(x){return "<li><a href='"+esc(x.url)+"' target='_blank' rel='noopener'>"+esc(x.name)+"</a>: "+esc(x.status)+"</li>";}).join("")+"</ul>"):"<p>No City capital project page found for this corridor.</p>";
+    out.insertAdjacentHTML("beforeend","<section class='card"+(i?" pb":"")+"' id='"+p.id+"'><h2 style='margin-top:0'>"+(i+1)+". "+esc(p.road)+" <span class='muted' style='font-weight:400'>"+esc(p.from_)+" to "+esc(p.to)+"</span></h2>"+
+      "<div class='tiles'><div class='tile'><div class='n'>"+p.rfp_mi+"</div><div class='l'>miles (RFP Exhibit A)</div></div><div class='tile'><div class='n'>"+p.fars_assigned+"</div><div class='l'>"+(p.fars_assigned===1?"fatal crash":"fatal crashes")+" on the corridor, 2019 to 2024</div></div><div class='tile'><div class='n'>"+near+"</div><div class='l'>"+(near===1?"fatal crash":"fatal crashes")+" within 0.5 mi</div></div><div class='tile'><div class='n'>"+(p.end_i285_ft<5280?p.end_i285_ft.toLocaleString()+" ft":(p.end_i285_ft/5280).toFixed(1)+" mi")+"</div><div class='l'>nearest point to I-285</div></div></div>"+
+      "<p><b>Context.</b> "+esc(p.context)+(p.hin_int?" HIN intersection on or next to this corridor: "+esc(p.hin_int)+".":"")+"</p>"+
+      "<h3>Fatal crash record nearby (FARS)</h3>"+fn+
+      "<h3>City capital projects on this corridor</h3>"+pr+
+      "<h3>Questions for the audit team</h3><ul class='tight'>"+p.questions.map(function(q){return "<li>"+esc(q)+"</li>";}).join("")+"</ul>"+
+      "<p><b>Fit for emerging data (Task 1.2):</b> "+esc(p.emerging)+"</p></section>");
+  });
+})();
+</script>
+</body></html>
